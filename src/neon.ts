@@ -23,7 +23,8 @@ export const DEFAULT_NEON: NeonSettings = {
 
 export type NeonControl = {
   key: keyof NeonSettings;
-  label: string;
+  /** Название настройки внутри блока элемента: «Яркость» или «Толщина». */
+  metric: "Яркость" | "Толщина";
   min: number;
   max: number;
   step: number;
@@ -35,33 +36,34 @@ export type NeonGroup = {
   controls: NeonControl[];
 };
 
+/** Четыре блока «Неона»: у каждого элемента яркость и толщина в одной карточке. */
 export const neonGroups: NeonGroup[] = [
   {
     title: "Прошлый срез",
     controls: [
-      { key: "lineBeforeB", label: "Яркость", min: 50, max: 150, step: 5, unit: "%" },
-      { key: "lineBeforeW", label: "Толщина", min: 1, max: 5, step: 0.2, unit: "px" },
+      { key: "lineBeforeB", metric: "Яркость", min: 50, max: 150, step: 5, unit: "%" },
+      { key: "lineBeforeW", metric: "Толщина", min: 1, max: 5, step: 0.2, unit: "px" },
     ],
   },
   {
     title: "Текущий срез",
     controls: [
-      { key: "lineAfterB", label: "Яркость", min: 50, max: 150, step: 5, unit: "%" },
-      { key: "lineAfterW", label: "Толщина", min: 1, max: 5, step: 0.2, unit: "px" },
+      { key: "lineAfterB", metric: "Яркость", min: 50, max: 150, step: 5, unit: "%" },
+      { key: "lineAfterW", metric: "Толщина", min: 1, max: 5, step: 0.2, unit: "px" },
     ],
   },
   {
     title: "Лидеры",
     controls: [
-      { key: "frameLeaderB", label: "Яркость", min: 50, max: 150, step: 5, unit: "%" },
-      { key: "frameLeaderW", label: "Толщина", min: 1, max: 5, step: 1, unit: "px" },
+      { key: "frameLeaderB", metric: "Яркость", min: 50, max: 150, step: 5, unit: "%" },
+      { key: "frameLeaderW", metric: "Толщина", min: 1, max: 5, step: 1, unit: "px" },
     ],
   },
   {
     title: "Отстающие",
     controls: [
-      { key: "frameRiskB", label: "Яркость", min: 50, max: 150, step: 5, unit: "%" },
-      { key: "frameRiskW", label: "Толщина", min: 1, max: 5, step: 1, unit: "px" },
+      { key: "frameRiskB", metric: "Яркость", min: 50, max: 150, step: 5, unit: "%" },
+      { key: "frameRiskW", metric: "Толщина", min: 1, max: 5, step: 1, unit: "px" },
     ],
   },
 ];

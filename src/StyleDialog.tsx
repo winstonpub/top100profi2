@@ -3,9 +3,9 @@ import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import { backdrops } from "./backdrops";
 import type { BackdropId } from "./backdrops";
-import Filling from "./Filling";
 import { characters } from "./characters";
 import type { CharacterId } from "./characters";
+import Filling from "./Filling";
 import { fillings } from "./fillings";
 import type { FillingId } from "./fillings";
 import { neonGroups } from "./neon";
@@ -127,23 +127,17 @@ export default function StyleDialog({
 
         <h2 className="styles-heading" id="characters-label">Персонажи</h2>
 
-        <div className="style-grid character-grid" role="group" aria-labelledby="characters-label">
+        <div className="character-grid" role="group" aria-labelledby="characters-label">
           {characters.map((character) => (
             <button
               key={character.id}
               type="button"
-              className="style-card character-card"
+              className="character-card"
               aria-pressed={character.id === characterId}
-              aria-label={`Персонажи: ${character.name}`}
               onClick={() => onPreviewCharacter(character.id)}
             >
-              <span className="character-swatch" aria-hidden="true">
-                <img src={character.leader} alt="" />
-              </span>
-              <span className="character-name">
-                {character.id === characterId && <Check size={15} strokeWidth={2.6} />}
-                {character.name}
-              </span>
+              {character.id === characterId && <Check size={15} strokeWidth={2.6} aria-hidden="true" />}
+              {character.name}
             </button>
           ))}
         </div>
@@ -153,10 +147,10 @@ export default function StyleDialog({
         <div className="neon-grid" role="group" aria-labelledby="neon-label">
           {neonGroups.map((group) => (
             <div key={group.title} className="neon-group">
-              <span className="neon-group-title">{group.title}</span>
+              <h3 className="neon-group-title">{group.title}</h3>
               {group.controls.map((control) => (
                 <label key={control.key} className="neon-field">
-                  <span>{control.label}</span>
+                  <span>{control.metric}</span>
                   <span className="neon-field-row">
                     <input
                       type="range"
@@ -164,7 +158,7 @@ export default function StyleDialog({
                       max={control.max}
                       step={control.step}
                       value={neon[control.key]}
-                      aria-label={`${group.title}: ${control.label.toLowerCase()}`}
+                      aria-label={`${group.title} · ${control.metric.toLowerCase()}`}
                       onChange={(event) => onPreviewNeon(control.key, Number(event.target.value))}
                     />
                     <output>{neon[control.key]} {control.unit}</output>

@@ -1,39 +1,65 @@
-import manLaggard from "./assets/images/laggard.webp";
-import manLeader from "./assets/images/leader.webp";
+import laggardImage from "./assets/images/laggard.webp";
+import leaderImage from "./assets/images/leader.webp";
 
 export type CharacterId = "man" | "woman" | "cat" | "dog";
-
-/** Новые файлы читаются относительно корня сайта: их можно добавить после сборки. */
-const imageUrl = (file: string) => `${import.meta.env.BASE_URL}src/assets/images/${file}`;
 
 export type Character = {
   id: CharacterId;
   name: string;
-  /** Размеры исходников нужны, чтобы новый персонаж не деформировался при подмене. */
-  width: number;
-  height: number;
+  /** Картинка для панели «Лидеры». */
   leader: string;
+  /** Картинка для панели «Отстающие». */
   laggard: string;
 };
 
-export const characters: Character[] = [
-  { id: "man", name: "Мужчина", width: 579, height: 1050, leader: manLeader, laggard: manLaggard },
-  { id: "woman", name: "Девушка", width: 579, height: 1050, leader: imageUrl("leader-woman.webp"), laggard: imageUrl("laggard-woman.webp") },
-  { id: "cat", name: "Кот", width: 579, height: 1050, leader: imageUrl("leader-cat.webp"), laggard: imageUrl("laggard-cat.webp") },
-  { id: "dog", name: "Собака", width: 579, height: 1050, leader: imageUrl("leader-dog.webp"), laggard: imageUrl("laggard-dog.webp") },
+/**
+ * Файлы персонажей подхватываются из папки автоматически, сразу после загрузки —
+ * перечислять их в коде не нужно. Пока файла нет, используется картинка мужчины,
+ * поэтому сборка работает и до загрузки картинок.
+ */
+const variants = import.meta.glob(
+  ["./assets/images/leader-*.webp", "./assets/images/laggard-*.webp"],
+  { eager: true, import: "default" },
+) as Record<string, string>;
+
+function variant(fileName: string, fallback: string) {
+  return variants[`./assets/images/${fileName}`] ?? fallback;
+}
+
+const specs: Character[] = [
+  { id: "man", name: "Мужчина", leader: leaderImage, laggard: laggardImage },
+  {
+    id: "woman",
+    name: "Девушка",
+    leader: variant("leader-woman.webp", leaderImage),
+    laggard: variant("laggard-woman.webp", laggardImage),
+  },
+  {
+    id: "cat",
+    name: "Кот",
+    leader: variant("leader-cat.webp", leaderImage),
+    laggard: variant("laggard-cat.webp", laggardImage),
+  },
+  {
+    id: "dog",
+    name: "Собака",
+    leader: variant("leader-dog.webp", leaderImage),
+    laggard: variant("laggard-dog.webp", laggardImage),
+  },
 ];
 
+export const characters: Character[] = specs;
 export const DEFAULT_CHARACTER: CharacterId = "man";
 const STORAGE_KEY = "top100profi:character";
 
 export function getCharacter(id: CharacterId): Character {
-  return characters.find((character) => character.id === id) ?? characters[0];
+  return specs.find((character) => character.id === id) ?? specs[0];
 }
 
 export function loadCharacter(): CharacterId {
   try {
     const stored = localStorage.getItem(STORAGE_KEY) as CharacterId | null;
-    return characters.some((character) => character.id === stored) ? stored! : DEFAULT_CHARACTER;
+    return specs.some((character) => character.id === stored) ? stored! : DEFAULT_CHARACTER;
   } catch {
     return DEFAULT_CHARACTER;
   }

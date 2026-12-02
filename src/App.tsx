@@ -25,10 +25,10 @@ import {
 } from "./dashboard-data";
 import type { Department } from "./dashboard-data";
 import { useReport } from "./report-context";
-import { DEFAULT_CHARACTER, getCharacter, loadCharacter, saveCharacter } from "./characters";
-import type { CharacterId } from "./characters";
 import { DEFAULT_BACKDROP, getBackdropClass, loadBackdrop, saveBackdrop } from "./backdrops";
 import type { BackdropId } from "./backdrops";
+import { DEFAULT_CHARACTER, getCharacter, loadCharacter, saveCharacter } from "./characters";
+import type { Character, CharacterId } from "./characters";
 import { DEFAULT_FILLING, loadFilling, saveFilling } from "./fillings";
 import type { FillingId } from "./fillings";
 import { DEFAULT_NEON, loadNeon, saveNeon } from "./neon";
@@ -78,14 +78,14 @@ function Summary() {
 type RankPanelProps = {
   variant: "leader" | "risk";
   entries: Department[];
+  /** Выбранный персонаж: его картинки ставятся в панель. */
+  character: Character;
   onSelect: (item: Department) => void;
-  characterId: CharacterId;
 };
 
-function RankPanel({ variant, entries, onSelect, characterId }: RankPanelProps) {
+function RankPanel({ variant, entries, character, onSelect }: RankPanelProps) {
   const { dates, departments, signatures, unitMode, rankMode } = useReport();
   const places = rankPlaces(departments, unitMode, rankMode);
-  const character = getCharacter(characterId);
   const isLeader = variant === "leader";
   return (
     <article className={`rank-panel rank-panel--${variant}`} aria-labelledby={`rank-title-${variant}`}>
@@ -141,14 +141,7 @@ function RankPanel({ variant, entries, onSelect, characterId }: RankPanelProps) 
             <ArrowDown className="rank-arrow rank-arrow--low" strokeWidth={1.45} />
           </>
         )}
-        <img
-          className="rank-person"
-          src={character[isLeader ? "leader" : "laggard"]}
-          alt=""
-          width={character.width}
-          height={character.height}
-          fetchPriority="high"
-        />
+        <img className="rank-person" src={isLeader ? character.leader : character.laggard} alt="" width={isLeader ? 579 : 659} height={1050} fetchPriority="high" />
         <img className="rank-emblem" src={isLeader ? trophyImage : warningImage} alt="" />
       </div>
     </article>
@@ -171,6 +164,7 @@ export default function App() {
   /** Закреплённый выбор: закрытие окна без «Сохранить» возвращает предпросмотр. */
   const savedStyles = useRef({ theme: themeId, backdrop: backdropId, filling: fillingId, character: characterId, neon });
   const [pinned, setPinned] = useState<number | null>(null);
+  const character = getCharacter(characterId);
 
   /**
    * Обе строки названия подгоняются под ширину панелей «Лидеры / Отстающие»:
@@ -197,7 +191,7 @@ export default function App() {
     };
   }, [reportTitle.line1, reportTitle.line2, departments, unitMode, rankMode]);
 
-  /** Цвет, фон, наполнение и неон применяются сразу как предпросмотр; сохраняются только по кнопке. */
+  /** Цвет, фон, наполнение, персонажи и неон применяются сразу как предпросмотр; сохраняются только по кнопке. */
   function closeStyles() {
     setThemeId(savedStyles.current.theme);
     setBackdropId(savedStyles.current.backdrop);
@@ -289,8 +283,8 @@ export default function App() {
             </header>
 
             <section className="rank-grid" aria-label="Рейтинг отделов" ref={rankGrid}>
-              <RankPanel variant="leader" entries={leaders} onSelect={setSelected} characterId={characterId} />
-              <RankPanel variant="risk" entries={laggards} onSelect={setSelected} characterId={characterId} />
+              <RankPanel variant="leader" entries={leaders} character={character} onSelect={setSelected} />
+              <RankPanel variant="risk" entries={laggards} character={character} onSelect={setSelected} />
             </section>
 
             <AvailabilityChart pinned={pinned} onPin={setPinned} />
