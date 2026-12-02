@@ -1,0 +1,1127 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  font-family: "Golos Text Variable", system-ui, sans-serif;
+  color: #edf5ff;
+  background: #070b19;
+  --display: "Unbounded Variable", "Golos Text Variable", sans-serif;
+  --muted: #a6b5ce;
+  --cyan: #83e1ff;
+  --up: #88f8aa;
+  --down: #ff9783;
+  --layout-width: min(1280px, calc(100% - clamp(42px, 10vw, 160px)));
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button[aria-disabled="true"] { cursor: default; }
+button, a, textarea, [tabindex] { outline-offset: 4px; }
+:focus-visible { outline: 2px solid #96eaff; }
+::selection { color: #091223; background: #9fe5ff; }
+.layout { width: var(--layout-width); margin-inline: auto; }
+.is-up { color: var(--up); }
+.is-down { color: var(--down); }
+
+.skip-link {
+  position: fixed;
+  z-index: 30;
+  top: 10px;
+  left: 10px;
+  transform: translateY(-150%);
+  padding: 10px 16px;
+  border-radius: 7px;
+  color: #071323;
+  background: #a9edff;
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+.topbar {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  background: #20282B;
+  border-bottom: 1px solid #2E383B;
+}
+
+.topbar-inner {
+  min-height: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 18px;
+  padding-block: 8px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.brand-logo {
+  display: block;
+  width: auto;
+  height: 46px;
+  flex-shrink: 0;
+}
+
+.header-action {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 13px;
+  color: #20282B;
+  background-color: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 650;
+  transition: background-color .18s, border-color .18s, box-shadow .18s;
+}
+
+.header-action svg { color: #20282B; }
+.header-action:hover { background-color: #FFCB05; border-color: #FFCB05; box-shadow: 0 0 14px #ffcb0533; }
+.header-action--primary { background-color: #FFCB05; border-color: #FFCB05; }
+.header-action--primary:hover { background-color: #FFD84A; border-color: #FFD84A; }
+.header-actions { display: flex; flex-shrink: 0; align-items: center; gap: 8px; margin-left: auto; }
+
+#overview, #dynamics, #main-content { scroll-margin-top: 80px; }
+
+.dashboard-stage {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  container: stage / inline-size;
+  /* Цвета сцены приходят из выбранных «Стилей»; значения в скобках — запасной вариант. */
+  --spark-a: var(--accent-2, #C7EEFF);
+  --spark-b: var(--accent, #72DBFF);
+  --spark-c: rgb(var(--leader, 91 246 163));
+  --spark-d: rgb(var(--risk, 255 106 92));
+  background:
+    radial-gradient(ellipse 58% 380px at 50% 11%, color-mix(in srgb, var(--accent, #72DBFF) 20%, var(--bg-deep, #070B19)), transparent 100%),
+    radial-gradient(ellipse 30% 310px at 22% 43%, color-mix(in srgb, rgb(var(--leader, 91 246 163)) 15%, transparent), transparent 100%),
+    radial-gradient(ellipse 34% 350px at 79% 46%, color-mix(in srgb, rgb(var(--risk, 255 106 92)) 18%, transparent), transparent 100%),
+    radial-gradient(ellipse 60% 310px at 50% 94%, color-mix(in srgb, var(--accent, #72DBFF) 14%, transparent), transparent 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent, #72DBFF) 9%, var(--bg-deep, #070B19)), color-mix(in srgb, var(--accent, #72DBFF) 4%, var(--bg-deep, #070B19)) 65%, var(--bg-deep, #070B19));
+}
+
+/*
+ * Варианты фона сцены из блока «Фон» в окне «Стили». Один и тот же селектор обслуживает
+ * сцену (.stage-bg--*) и маленький образец (.bg--*) в окне: цвета берутся из переменных
+ * выбранного стиля, которые стоят на обоих элементах, — фон всегда в палитре текущей темы.
+ */
+.stage-bg--classic, .bg--classic {
+  --stage-bg:
+    radial-gradient(ellipse 58% 380px at 50% 11%, color-mix(in srgb, var(--accent, #72DBFF) 20%, var(--bg-deep, #070B19)), transparent 100%),
+    radial-gradient(ellipse 30% 310px at 22% 43%, color-mix(in srgb, rgb(var(--leader, 91 246 163)) 15%, transparent), transparent 100%),
+    radial-gradient(ellipse 34% 350px at 79% 46%, color-mix(in srgb, rgb(var(--risk, 255 106 92)) 18%, transparent), transparent 100%),
+    radial-gradient(ellipse 60% 310px at 50% 94%, color-mix(in srgb, var(--accent, #72DBFF) 14%, transparent), transparent 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent, #72DBFF) 9%, var(--bg-deep, #070B19)), color-mix(in srgb, var(--accent, #72DBFF) 4%, var(--bg-deep, #070B19)) 65%, var(--bg-deep, #070B19));
+  background: var(--stage-bg);
+}
+
+.stage-bg--aurora, .bg--aurora {
+  --stage-bg:
+    linear-gradient(101deg, transparent 10%, color-mix(in srgb, var(--accent, #72DBFF) 9%, transparent) 19%, transparent 27%),
+    linear-gradient(95deg, transparent 28%, color-mix(in srgb, rgb(var(--leader, 91 246 163)) 8%, transparent) 37%, transparent 46%),
+    linear-gradient(104deg, transparent 54%, color-mix(in srgb, var(--accent-2, #C7EEFF) 7%, transparent) 62%, transparent 71%),
+    linear-gradient(97deg, transparent 73%, color-mix(in srgb, rgb(var(--risk, 255 106 92)) 7%, transparent) 81%, transparent 91%),
+    radial-gradient(ellipse 72% 46% at 50% 110%, color-mix(in srgb, var(--accent, #72DBFF) 15%, transparent), transparent 72%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent, #72DBFF) 9%, var(--bg-deep, #070B19)), color-mix(in srgb, var(--accent, #72DBFF) 4%, var(--bg-deep, #070B19)) 65%, var(--bg-deep, #070B19));
+  background: var(--stage-bg);
+}
+
+.stage-bg--rays, .bg--rays {
+  --stage-bg:
+    radial-gradient(ellipse 60% 44% at 50% 0%, color-mix(in srgb, var(--accent, #72DBFF) 17%, var(--bg-deep, #070B19)), transparent 76%),
+    repeating-conic-gradient(from 168deg at 50% -9%, color-mix(in srgb, var(--accent, #72DBFF) 6%, transparent) 0deg 5deg, transparent 5deg 15deg),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent, #72DBFF) 9%, var(--bg-deep, #070B19)), color-mix(in srgb, var(--accent, #72DBFF) 4%, var(--bg-deep, #070B19)) 65%, var(--bg-deep, #070B19));
+  background: var(--stage-bg);
+}
+
+.stage-bg--ripple, .bg--ripple {
+  --stage-bg:
+    repeating-radial-gradient(circle at 50% 26%, color-mix(in srgb, var(--accent, #72DBFF) 7%, transparent) 0 2px, transparent 2px 52px),
+    radial-gradient(ellipse 36% 40% at 50% 26%, color-mix(in srgb, var(--accent, #72DBFF) 13%, transparent), transparent 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent, #72DBFF) 9%, var(--bg-deep, #070B19)), color-mix(in srgb, var(--accent, #72DBFF) 4%, var(--bg-deep, #070B19)) 65%, var(--bg-deep, #070B19));
+  background: var(--stage-bg);
+}
+
+.stage-bg--dawn, .bg--dawn {
+  --stage-bg:
+    radial-gradient(ellipse 62% 34% at 50% 100%, color-mix(in srgb, var(--accent, #72DBFF) 18%, var(--bg-deep, #070B19)), transparent 74%),
+    repeating-conic-gradient(from 282.5deg at 50% 112%, color-mix(in srgb, var(--accent, #72DBFF) 5%, transparent) 0deg 5deg, transparent 5deg 15deg),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent, #72DBFF) 9%, var(--bg-deep, #070B19)), color-mix(in srgb, var(--accent, #72DBFF) 4%, var(--bg-deep, #070B19)) 65%, var(--bg-deep, #070B19));
+  background: var(--stage-bg);
+}
+
+.stage-bg--waves, .bg--waves {
+  --stage-bg:
+    radial-gradient(ellipse 56% 36% at 16% 114%, color-mix(in srgb, rgb(var(--leader, 91 246 163)) 15%, transparent), transparent 74%),
+    radial-gradient(ellipse 62% 40% at 52% 120%, color-mix(in srgb, var(--accent, #72DBFF) 14%, transparent), transparent 74%),
+    radial-gradient(ellipse 56% 36% at 88% 114%, color-mix(in srgb, rgb(var(--risk, 255 106 92)) 12%, transparent), transparent 74%),
+    radial-gradient(ellipse 85% 26% at 50% 104%, color-mix(in srgb, var(--accent-2, #C7EEFF) 7%, transparent), transparent 76%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent, #72DBFF) 9%, var(--bg-deep, #070B19)), color-mix(in srgb, var(--accent, #72DBFF) 4%, var(--bg-deep, #070B19)) 65%, var(--bg-deep, #070B19));
+  background: var(--stage-bg);
+}
+
+.stage-bg--diamond, .bg--diamond {
+  --stage-bg:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--accent, #72DBFF) 6%, transparent) 0 1px, transparent 1px 56px),
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--accent, #72DBFF) 6%, transparent) 0 1px, transparent 1px 56px),
+    radial-gradient(ellipse 56% 38% at 50% 0%, color-mix(in srgb, var(--accent, #72DBFF) 13%, transparent), transparent 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent, #72DBFF) 9%, var(--bg-deep, #070B19)), color-mix(in srgb, var(--accent, #72DBFF) 4%, var(--bg-deep, #070B19)) 65%, var(--bg-deep, #070B19));
+  background: var(--stage-bg);
+}
+
+.stage-bg--horizon, .bg--horizon {
+  --stage-bg:
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent, #72DBFF) 9%, transparent) 0 1px, transparent 1px 26px),
+    radial-gradient(ellipse 70% 30% at 50% 66%, color-mix(in srgb, var(--accent, #72DBFF) 24%, transparent), transparent 100%),
+    linear-gradient(180deg, transparent 0 62%, color-mix(in srgb, var(--accent, #72DBFF) 10%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent, #72DBFF) 9%, var(--bg-deep, #070B19)), color-mix(in srgb, var(--accent, #72DBFF) 4%, var(--bg-deep, #070B19)) 65%, var(--bg-deep, #070B19));
+  background: var(--stage-bg);
+}
+
+.stage-layout {
+  position: relative;
+  z-index: 1;
+  width: min(1280px, calc(100% - clamp(42px, 10cqw, 160px)));
+  padding-block: 29px 34px;
+}
+
+.stage-atmosphere {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, #000 35%, #000a 64%, transparent 99%);
+}
+
+/* Элементы наполнения: место по горизонтали, отметка по высоте и размер приходят из Filling.tsx. */
+.stage-atmosphere > i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+}
+
+.report-heading {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  animation: rise-in .63s cubic-bezier(.2,.7,.25,1) both;
+}
+
+/* Ширину блока задаёт вторая строка: «ТОП-100 ПРОФИ» + общий показатель. */
+.report-block {
+  display: grid;
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* Контейнер не влияет на ширину блока; заголовок внутри подгоняется под неё. */
+.report-main {
+  container-type: inline-size;
+  margin-top: 6px;
+}
+
+.report-main h1, .report-title {
+  font-family: var(--display);
+  font-weight: 835;
+  letter-spacing: -.023em;
+  white-space: nowrap;
+}
+
+/* Базовый размер первой строки названия. В App.tsx работает скрипт точной подгонки
+   под ширину блока (строка 2 + общий показатель), чтобы при любом тексте название строго не выходило за блок. */
+.report-main h1 {
+  font-size: clamp(22px, calc(100cqw / 15.45), 68px);
+  line-height: 1.035;
+}
+
+.ice-type {
+  display: inline-block;
+  position: relative;
+  /* Тёмная кромка вместо светлой обводки: на буквах нет белых полос «построения». */
+  color: color-mix(in srgb, var(--accent, #72DBFF) 38%, var(--bg-deep, #070B19));
+  text-shadow:
+    0 1px 0 color-mix(in srgb, var(--accent, #72DBFF) 78%, white),
+    0 2px 0 color-mix(in srgb, var(--accent, #72DBFF) 62%, var(--bg-deep, #070B19)),
+    0 3px 0 color-mix(in srgb, var(--accent, #72DBFF) 52%, var(--bg-deep, #070B19)),
+    0 4px 0 color-mix(in srgb, var(--accent, #72DBFF) 44%, var(--bg-deep, #070B19)),
+    0 5px 0 color-mix(in srgb, var(--accent, #72DBFF) 38%, var(--bg-deep, #070B19)),
+    0 6px 0 color-mix(in srgb, var(--accent, #72DBFF) 32%, var(--bg-deep, #070B19)),
+    0 7px 0 color-mix(in srgb, var(--accent, #72DBFF) 30%, var(--bg-deep, #070B19)),
+    0 8px 0 color-mix(in srgb, var(--accent, #72DBFF) 36%, var(--bg-deep, #070B19)),
+    0 13px 18px color-mix(in srgb, var(--bg-deep, #070B19) 80%, transparent),
+    0 0 30px color-mix(in srgb, var(--accent, #72DBFF) 28%, transparent);
+}
+
+.ice-type-face {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-2, #C7EEFF) 24%, white) 21%, var(--accent-2, #C7EEFF) 52%, var(--accent, #72DBFF) 95%);
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+
+.report-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 2.35cqw, 35px);
+  margin-top: 14px;
+}
+
+/* Длинная вторая строка названия: показатель встаёт под ней, а текст не выходит за панели. */
+.report-line.is-title-stacked { flex-direction: column; }
+
+.report-title {
+  font-size: clamp(26px, 4.16cqw, 63px);
+  line-height: 1.08;
+}
+
+.report-title .ice-type-face {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--accent-2, #C7EEFF) 48%, white) 19%, var(--accent-2, #C7EEFF) 58%, var(--accent, #72DBFF) 98%);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  min-height: 58px;
+  margin-top: 4px;
+  padding: 8px 11px;
+  border: 1px solid color-mix(in srgb, var(--accent, #72DBFF) 58%, transparent);
+  border-radius: 12px;
+  background: linear-gradient(126deg, color-mix(in srgb, var(--accent, #72DBFF) 18%, #16263f), color-mix(in srgb, var(--accent, #72DBFF) 10%, #111f3b) 58%, color-mix(in srgb, var(--accent, #72DBFF) 12%, #13213b));
+  box-shadow: inset 0 0 11px color-mix(in srgb, var(--accent, #72DBFF) 22%, transparent), 0 0 14px color-mix(in srgb, var(--accent, #72DBFF) 22%, transparent), 0 5px 19px color-mix(in srgb, var(--bg-deep, #070B19) 60%, transparent);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.summary-symbol {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid color-mix(in srgb, var(--accent, #72DBFF) 32%, transparent);
+  border-radius: 8px;
+  color: var(--accent, #72DBFF);
+  background: color-mix(in srgb, var(--accent, #72DBFF) 14%, transparent);
+}
+
+.summary-main > p {
+  color: #aac5dd;
+  font-size: 9px;
+  font-weight: 630;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.summary-values {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #a5c2da;
+  font-size: 22px;
+  font-weight: 730;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-before { color: color-mix(in srgb, var(--accent-2, #C7EEFF) 62%, white); }
+.summary-values > strong { font-weight: 750; }
+
+.summary-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding-left: 9px;
+  border-left: 1px solid #637c9d4f;
+  font-size: 11px;
+  font-weight: 630;
+  font-variant-numeric: tabular-nums;
+}
+
+.rank-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(25px, 3.15cqw, 44px);
+  margin-top: 44px;
+}
+
+.rank-panel {
+  --angle-y: 9deg;
+  --angle-z: -1.15deg;
+  --frame-tint: var(--leader, 91 246 163);
+  --frame-hot: color-mix(in srgb, rgb(var(--frame-tint)) 52%, white);
+  --frame-shade: color-mix(in srgb, rgb(var(--frame-tint)) 52%, var(--bg-deep, #070B19));
+  --frame-base: color-mix(in srgb, rgb(var(--frame-tint)) 13%, var(--bg-deep, #070B19));
+  --panel-spotlight: 16%;
+  --panel-offset: 36%;
+  --tone-value: color-mix(in srgb, rgb(var(--frame-tint)) 58%, white);
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  animation: rise-in .7s .12s cubic-bezier(.2,.7,.25,1) both;
+}
+
+.rank-panel--risk {
+  --angle-y: -9deg;
+  --angle-z: 1.15deg;
+  --frame-tint: var(--risk, 255 106 92);
+  --panel-spotlight: 86%;
+  animation-delay: .21s;
+}
+
+.rank-plane {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  transform: perspective(950px) rotateY(var(--angle-y)) rotateZ(var(--angle-z));
+}
+
+.rank-frame {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 2px solid rgb(var(--frame-tint) / .94);
+  border-top-color: var(--frame-hot);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at var(--panel-spotlight) 34%, rgb(var(--frame-tint) / .17), transparent 57%),
+    linear-gradient(162deg, var(--frame-base), #0b162b 88%);
+  box-shadow:
+    inset 0 0 7px rgb(var(--frame-tint) / .6),
+    inset 0 1px 22px rgb(var(--frame-tint) / .2),
+    0 2px 0 1px var(--frame-shade),
+    0 0 16px rgb(var(--frame-tint) / .47),
+    0 4px 48px rgb(var(--frame-tint) / .21),
+    0 17px 22px #03061470;
+}
+
+.rank-panel--risk .rank-frame {
+  background:
+    radial-gradient(ellipse at var(--panel-spotlight) 26%, rgb(var(--frame-tint) / .17), transparent 58%),
+    linear-gradient(195deg, var(--frame-base), #151529 91%);
+}
+
+.rank-frame::before, .rank-frame::after { position: absolute; content: ""; pointer-events: none; }
+.rank-frame::before {
+  inset: 5px;
+  border: 1px solid rgb(var(--frame-tint) / .5);
+  border-radius: 19px;
+  box-shadow: inset 0 0 10px rgb(var(--frame-tint) / .14);
+}
+
+.rank-frame::after {
+  height: 1px;
+  inset: -1px 10% auto;
+  background: linear-gradient(90deg, transparent, var(--frame-hot), transparent);
+  box-shadow: 0 0 10px 2px rgb(var(--frame-tint) / .26);
+}
+
+.rank-content {
+  min-width: 0;
+  padding: 15px 22px 18px var(--panel-offset);
+}
+
+.rank-panel--risk .rank-content { padding: 15px var(--panel-offset) 18px 22px; }
+
+.rank-heading {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 44px;
+  padding-bottom: 7px;
+  margin-bottom: 9px;
+  border-bottom: 1px solid rgb(var(--frame-tint) / .26);
+}
+
+.rank-heading h2 {
+  color: color-mix(in srgb, rgb(var(--frame-tint)) 18%, white);
+  font-family: var(--display);
+  font-size: clamp(20px, 2.08cqw, 30px);
+  line-height: 1.03;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -.04em;
+  text-shadow: 0 2px 8px rgb(var(--frame-tint) / .27);
+}
+
+
+.rank-heading > svg { flex-shrink: 0; width: 21px; height: 21px; color: #ffd475; }
+.rank-panel--risk .rank-heading > svg { color: #ffab82; }
+.rank-list { display: grid; gap: 7px; }
+.rank-list > li { min-width: 0; }
+
+.rank-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 49px;
+  padding: 5px 10px 5px 8px;
+  border-radius: 9px;
+  border: 1px solid rgb(var(--frame-tint) / .24);
+  background: linear-gradient(100deg, rgb(var(--frame-tint) / .08), #04081732);
+  text-align: left;
+  transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease;
+}
+
+.rank-row:hover, .rank-row:focus-visible {
+  border-color: rgb(var(--frame-tint) / .7);
+  background-color: rgb(var(--frame-tint) / .09);
+  box-shadow: 0 0 14px rgb(var(--frame-tint) / .15);
+}
+
+.rank-row-icon {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 7px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.rank-row-icon--gold { color: #ffd477; }
+.rank-row-label { display: grid; align-content: center; gap: 2px; min-width: 0; }
+.rank-row-label strong {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 660;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.rank-row-delta {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  opacity: .92;
+}
+.rank-row-label small {
+  overflow: hidden;
+  color: #afc1d2;
+  font-size: 11px;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rank-row-label .rank-note { color: #e8d595; }
+.rank-panel--risk .rank-note { color: #f7c29f; }
+.rank-value {
+  color: var(--tone-value);
+  font-size: clamp(21px, 2cqw, 29px);
+  font-weight: 760;
+  line-height: 1;
+  text-align: right;
+  letter-spacing: -.052em;
+  white-space: nowrap;
+  text-shadow: 0 0 13px rgb(var(--frame-tint) / .3);
+  font-variant-numeric: tabular-nums;
+}
+
+.rank-art { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.rank-person {
+  position: absolute;
+  z-index: 2;
+  bottom: -7px;
+  left: -20px;
+  width: auto;
+  height: clamp(327px, 25cqw, 366px);
+  max-width: none;
+  object-fit: contain;
+  filter: drop-shadow(4px 6px 9px #02071182);
+  mask-image: linear-gradient(#000 91.5%, #000c 96%, transparent);
+}
+
+.rank-panel--risk .rank-person {
+  left: auto;
+  right: -23px;
+  filter: drop-shadow(-4px 7px 9px #09030d88);
+}
+
+.rank-emblem, .rank-star, .rank-arrow, .rank-star-spark { position: absolute; }
+.rank-emblem {
+  z-index: 3;
+  top: -25px;
+  right: 4.2%;
+  width: clamp(50px, 5cqw, 72px);
+  filter: drop-shadow(0 5px 7px #21120b79) drop-shadow(0 0 12px #f6c4593b);
+  rotate: 7deg;
+}
+
+.rank-panel--risk .rank-emblem {
+  top: -20px;
+  right: 27%;
+  width: clamp(42px, 4.5cqw, 62px);
+  filter: drop-shadow(0 4px 6px #45131d85) drop-shadow(0 0 10px #fb6d503d);
+  rotate: 8deg;
+}
+
+.rank-star { filter: drop-shadow(0 0 8px #e6b74d61); }
+.rank-star--top { top: 43px; left: 25%; width: 33px; rotate: 14deg; }
+.rank-star--low { bottom: 28px; left: 26.5%; width: 44px; rotate: -10deg; }
+.rank-star-spark {
+  width: 12px;
+  aspect-ratio: 1;
+  background: #ffe7a3;
+  clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
+}
+
+.rank-star-spark--one { top: 87px; left: 30%; opacity: .8; }
+.rank-star-spark--two { bottom: 80px; left: 31%; width: 9px; opacity: .74; }
+.rank-arrow { color: #ff875f; filter: drop-shadow(0 0 7px #ff574b); }
+.rank-arrow--top { top: 126px; right: 28%; width: 42px; height: 48px; opacity: .83; }
+.rank-arrow--low { bottom: 24px; right: 28%; width: 32px; height: 36px; color: #ffc372; opacity: .82; }
+
+.chart-section {
+  position: relative;
+  margin-top: 31px;
+  padding: 13px 22px 2px;
+  border: 1px solid color-mix(in srgb, var(--accent, #72DBFF) 26%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--accent, #72DBFF) 18%, transparent);
+  border-radius: 17px;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--accent, #72DBFF) 13%, var(--bg-deep, #070B19)), color-mix(in srgb, var(--accent, #72DBFF) 7%, var(--bg-deep, #070B19)) 53%, color-mix(in srgb, var(--accent, #72DBFF) 5%, var(--bg-deep, #070B19)));
+  box-shadow: 0 -6px 33px color-mix(in srgb, var(--accent, #72DBFF) 12%, transparent);
+}
+
+.chart-section::before {
+  position: absolute;
+  content: "";
+  inset: -1px 12% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent, #72DBFF) 32%, transparent), transparent);
+  pointer-events: none;
+}
+
+.chart-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.chart-kicker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: color-mix(in srgb, var(--accent-2, #C7EEFF) 52%, var(--bg-deep, #070B19));
+  font-size: 9px;
+  font-weight: 660;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.chart-kicker span {
+  width: 5px;
+  height: 5px;
+  rotate: 45deg;
+  background: var(--accent, #72DBFF);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--accent, #72DBFF) 58%, transparent);
+}
+.chart-heading h2 {
+  margin-top: 3px;
+  color: color-mix(in srgb, var(--accent-2, #C7EEFF) 55%, white);
+  font-size: clamp(20px, 1.85cqw, 27px);
+  line-height: 1.16;
+  font-weight: 690;
+  letter-spacing: -.03em;
+}
+
+.chart-legend { display: flex; flex-shrink: 0; align-items: center; gap: 9px; }
+.legend-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid #FFFFFF;
+  border-radius: 7px;
+  background: #FFFFFF;
+  color: #20282B;
+  font-size: 12px;
+  font-weight: 600;
+  transition: color .15s ease, background-color .15s ease, border-color .15s ease;
+}
+
+.legend-button:hover, .legend-button:focus-visible { background-color: #FFCB05; border-color: #FFCB05; }
+.legend-button > span { width: 21px; height: 3px; border-radius: 2px; }
+.legend-button--before > span { background: repeating-linear-gradient(90deg, var(--chart-before, #69d6ff) 0 5px, transparent 5px 8px); }
+.legend-button--after > span {
+  background: var(--chart-after, #84ffb1);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--chart-after, #84ffb1) 50%, transparent);
+}
+.legend-button[aria-pressed="false"] { color: #9FB0C2; background: transparent; border-color: #3D4E5A; }
+.legend-button[aria-pressed="false"] > span { opacity: .42; }
+
+.chart-scroll { margin-top: 5px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #395c7d #11182a; }
+.chart-canvas { position: relative; min-width: 770px; }
+.data-chart { display: block; width: 100%; height: auto; overflow: hidden; }
+.chart-grid line:not(.chart-axis) { stroke: color-mix(in srgb, var(--accent, #72DBFF) 24%, transparent); stroke-width: 1; }
+.chart-grid line.chart-grid-vertical { stroke: color-mix(in srgb, var(--accent, #72DBFF) 17%, transparent); }
+.chart-axis { stroke-width: 1.25; opacity: .68; }
+.chart-grid text, .chart-number {
+  fill: color-mix(in srgb, var(--accent-2, #C7EEFF) 56%, var(--bg-deep, #070B19));
+  font-size: 12px;
+  font-weight: 570;
+  font-variant-numeric: tabular-nums;
+}
+.chart-number { fill: color-mix(in srgb, var(--accent-2, #C7EEFF) 70%, var(--bg-deep, #070B19)); font-size: 13px; }
+.chart-number--up { fill: #a6ffb6; font-weight: 740; }
+.chart-number--down { fill: #ff9c86; font-weight: 740; }
+.chart-number--crown { fill: #ffd56e; font-weight: 740; }
+.chart-tick { stroke: color-mix(in srgb, var(--accent, #72DBFF) 42%, transparent); stroke-width: 1; }
+.plot-reveal { animation: plot-in .85s .34s ease-out both; }
+
+/* Цвета серий графика наследуются из выбранного стиля сцены. */
+.chart-area-stop { stop-color: var(--chart-after, #54ff9b); }
+.chart-axis-edge { stop-color: color-mix(in srgb, var(--accent, #72DBFF) 32%, var(--bg-deep, #070B19)); }
+.chart-axis-mid { stop-color: var(--accent, #72DBFF); }
+.glow-before { flood-color: var(--chart-before, #16bdff); }
+.glow-after { flood-color: var(--chart-after, #41f889); }
+.series-before > path { stroke: var(--chart-before, #48ccff); }
+.series-before > circle {
+  fill: color-mix(in srgb, var(--chart-before, #48ccff) 45%, white);
+  stroke: var(--chart-before, #48ccff);
+}
+.after-glow { stroke: var(--chart-after, #39ff9b); }
+.after-line { stroke: var(--chart-after, #68fdaa); }
+.after-dot {
+  fill: color-mix(in srgb, var(--chart-after, #68fdaa) 40%, white);
+  stroke: var(--chart-after, #59f5a0);
+}
+
+/* Маркеры роста, падения и корона всегда в смысловых цветах: зелёный, красный, золотой. */
+.chart-signal { --signal: #75ffaa; --signal-bg: #217347; }
+.chart-signal--down { --signal: #ff6d63; --signal-bg: #b3283c; }
+.chart-signal--crown { --signal: #FFBF2F; --signal-bg: #855D12; }
+.chart-signal-stem { stroke: var(--signal); stroke-width: 1.2; opacity: .54; stroke-dasharray: 3 5; }
+.chart-signal-halo { stroke: var(--signal); stroke-width: 1; fill: var(--signal-bg); fill-opacity: .32; }
+.chart-signal-disc { stroke: var(--signal); stroke-width: 1.5; fill: var(--signal-bg); }
+.chart-cursor line { stroke: color-mix(in srgb, var(--accent-2, #C7EEFF) 72%, transparent); stroke-opacity: .58; stroke-dasharray: 3 4; }
+.chart-cursor circle { fill: none; stroke: color-mix(in srgb, var(--accent-2, #C7EEFF) 88%, transparent); stroke-width: 1.2; }
+.chart-hit { cursor: pointer; outline: none; }
+.chart-hit:hover .chart-number, .chart-hit:focus-visible .chart-number { fill: #fff; text-decoration: underline; }
+.chart-hit:focus-visible rect {
+  fill: color-mix(in srgb, var(--accent, #72DBFF) 9%, transparent);
+  stroke: var(--accent, #72DBFF);
+  stroke-width: 1;
+}
+.chart-tooltip {
+  position: absolute;
+  z-index: 3;
+  width: 142px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  padding: 9px 10px;
+  color: #f2f9ff;
+  background: #111f35f7;
+  border: 1px solid #527ca2;
+  border-radius: 9px;
+  box-shadow: 0 5px 22px #030b1fd4;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-tooltip > div { display: flex; justify-content: space-between; gap: 6px; }
+.chart-tooltip > .chart-tooltip-title { font-weight: 740; font-size: 13px; margin-bottom: 4px; }
+.chart-tooltip > div > span { color: #b5c5d9; }
+.chart-tooltip > .chart-tooltip-change { justify-content: flex-start; align-items: center; margin-top: 4px; font-weight: 640; }
+.chart-tooltip-change > svg { width: 12px; height: 12px; }
+.chart-swipe-hint { display: none; }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes plot-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+@container stage (max-width: 1180px) {
+  .rank-panel { --panel-offset: max(36%, 178px); }
+  .rank-panel--risk { --panel-offset: max(39%, 185px); }
+  .rank-content { padding-right: 16px; }
+  .rank-panel--risk .rank-content { padding-left: 16px; }
+  .rank-heading { gap: 7px; }
+  .rank-heading > svg { width: 18px; height: 18px; }
+  .rank-row { column-gap: 7px; }
+  .rank-row { grid-template-rows: auto auto; align-content: center; row-gap: 3px; }
+  .rank-row-icon { grid-row: 1 / span 2; width: 25px; height: 25px; }
+  .rank-row-icon svg { width: 15px; height: 15px; }
+  .rank-row-label { display: contents; }
+  .rank-row-label strong { grid-area: 1 / 2; font-size: 14px; }
+  .rank-row-label small { grid-area: 2 / 2 / 3 / 4; }
+  .rank-value { grid-area: 1 / 3; font-size: clamp(18px, 2.1cqw, 26px); }
+}
+
+@container stage (max-width: 900px) {
+  .rank-grid { grid-template-columns: minmax(0, 1fr); width: min(100%, 590px); margin-inline: auto; gap: 39px; }
+  .rank-panel { --angle-y: 5deg; --angle-z: -.8deg; --panel-offset: max(36%, 185px); }
+  .rank-panel--risk { --angle-y: -5deg; --angle-z: .8deg; --panel-offset: max(36%, 198px); }
+  .rank-person { height: 345px; }
+  .rank-heading h2 { font-size: clamp(22px, 3.5cqw, 29px); }
+  .rank-value { font-size: clamp(22px, 3.25cqw, 27px); }
+  .rank-emblem { width: 63px; }
+  .rank-panel--risk .rank-emblem { width: 54px; }
+  .rank-row-label strong { font-size: 15px; }
+  .report-line { gap: 15px; }
+  .summary-values { font-size: 20px; }
+  .summary { min-height: 52px; }
+  .summary-symbol { width: 30px; height: 30px; }
+  .summary-symbol svg { width: 17px; }
+  .chart-scroll { margin-inline: -2px; }
+  .chart-grid text, .chart-number { font-size: 15px; }
+}
+
+@container stage (max-width: 906px) { .chart-section { padding-inline: 14px; } }
+
+@container stage (max-width: 885px) {
+  .chart-swipe-hint { display: block; padding: 5px 0 8px; color: #9db3ce; font-size: 10px; }
+}
+
+@container stage (max-width: 740px) {
+  .report-line { flex-wrap: wrap; }
+  .summary { margin-top: 1px; }
+}
+
+@media (max-width: 580px) {
+  :root { --layout-width: calc(100% - 32px); }
+  #overview, #dynamics, #main-content { scroll-margin-top: 72px; }
+  .topbar-inner { min-height: 56px; gap: 10px; }
+  .header-actions { gap: 6px; }
+  .header-action { min-height: 33px; padding-inline: 9px; font-size: 11px; }
+  .brand-logo { height: 34px; }
+}
+
+@media (max-width: 440px) {
+  .header-action { padding-inline: 10px; }
+  .header-action svg { display: none; }
+}
+
+@media (max-width: 400px) { .brand-logo { height: 28px; } }
+
+/* Узкие телефоны: логотип и кнопки ужимаются, чтобы шапка оставалась в одну строку. */
+@media (max-width: 380px) {
+  .topbar-inner { gap: 6px 8px; }
+  .header-actions { gap: 5px; }
+  .header-action { padding-inline: 8px; }
+  .brand-logo { height: 24px; }
+}
+
+@media (max-width: 340px) {
+  .header-action { padding-inline: 6px; font-size: 10.5px; }
+  .brand-logo { height: 20px; }
+}
+
+@container stage (max-width: 580px) {
+  .stage-layout { width: calc(100% - 32px); padding-top: 23px; }
+  .stage-atmosphere { opacity: .65; }
+  .stage-atmosphere i:nth-child(3n) { display: none; }
+  .report-block { width: 100%; }
+  .report-main { margin-top: 13px; }
+  .report-title { font-size: clamp(22px, 6.08cqw, 34px); }
+  .report-line { flex-direction: column; gap: 19px; margin-top: 9px; }
+  .ice-type { text-shadow: 0 1px color-mix(in srgb, var(--accent, #72DBFF) 80%, white), 0 2px color-mix(in srgb, var(--accent, #72DBFF) 58%, var(--bg-deep, #070B19)), 0 3px color-mix(in srgb, var(--accent, #72DBFF) 46%, var(--bg-deep, #070B19)), 0 4px color-mix(in srgb, var(--accent, #72DBFF) 38%, var(--bg-deep, #070B19)), 0 5px color-mix(in srgb, var(--accent, #72DBFF) 32%, var(--bg-deep, #070B19)), 0 0 19px color-mix(in srgb, var(--accent, #72DBFF) 30%, transparent); }
+  .summary { min-height: 49px; gap: 8px; padding: 6px 8px; border-radius: 9px; }
+  .summary-values { font-size: 19px; gap: 6px; }
+  .summary-delta { padding-left: 7px; }
+  .rank-grid { width: min(calc(100% - 8px), 438px); margin-top: 37px; gap: 36px; }
+  .rank-panel { --angle-y: 3.5deg; --angle-z: -.45deg; --panel-offset: 38%; }
+  .rank-panel--risk { --angle-y: -3.5deg; --angle-z: .45deg; --panel-offset: 45%; }
+  .rank-frame { border-radius: 19px; }
+  .rank-frame::before { border-radius: 14px; inset: 4px; }
+  .rank-content { padding: 12px 11px 13px var(--panel-offset); }
+  .rank-panel--risk .rank-content { padding: 12px var(--panel-offset) 13px 11px; }
+  .rank-heading { min-height: 38px; padding-bottom: 5px; margin-bottom: 7px; gap: 6px; }
+  .rank-panel--risk .rank-heading { margin-right: -20px; }
+  .rank-heading > svg { width: 15px; height: 15px; }
+  .rank-heading h2 { font-size: clamp(17px, 4.65cqw, 24px); }
+  .rank-list { gap: 5px; }
+  .rank-row { min-height: 44px; padding: 4px 6px 4px 5px; column-gap: 5px; row-gap: 1px; border-radius: 7px; }
+  .rank-row-label strong { font-size: 12px; gap: 5px; }
+  .rank-row-delta { font-size: 9.5px; }
+  .rank-row-label small { font-size: 9px; }
+  .rank-row-icon { width: 20px; height: 23px; border-radius: 5px; }
+  .rank-row-icon svg { width: 12px; height: 12px; }
+  .rank-value { font-size: clamp(16px, 4.6cqw, 23px); }
+  .rank-person { left: -16px; bottom: 0; height: clamp(272px, 59cqw, 284px); }
+  .rank-panel--risk .rank-person { right: -16px; }
+  .rank-emblem { width: 40px; top: -20px; right: 4%; }
+  .rank-panel--risk .rank-emblem { width: 39px; top: -19px; right: 26%; }
+  .rank-star--top { top: 42px; width: 23px; left: 25%; }
+  .rank-star--low { bottom: 17px; width: 26px; left: 27%; }
+  .rank-star-spark--one { top: 68px; width: 8px; }
+  .rank-star-spark--two { display: none; }
+  .rank-arrow--top { width: 29px; height: 32px; top: 67px; right: 35%; }
+  .rank-arrow--low { width: 22px; height: 25px; bottom: 29px; right: 27%; }
+  .chart-section { margin-top: 29px; border-radius: 13px; padding-top: 13px; }
+  .chart-heading { align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+  .chart-heading h2 { font-size: 22px; }
+  .chart-legend { gap: 7px; }
+  .legend-button { min-height: 32px; padding-inline: 8px; font-size: 11px; }
+  .legend-button > span { width: 17px; }
+}
+
+@container stage (max-width: 365px) {
+  .rank-panel { --panel-offset: 45.5%; }
+  .rank-panel--risk { --panel-offset: 48%; }
+  .rank-row { column-gap: 4px; }
+  .rank-row-icon { width: 17px; }
+  .rank-row-label strong { font-size: 11px; }
+  .rank-row-delta { display: none; }
+  .rank-value { font-size: 16px; }
+}
+
+@container stage (min-width: 366px) and (max-width: 420px) {
+  .rank-panel--leader { --panel-offset: 43%; }
+}
+
+@container stage (max-width: 336px) {
+  .rank-person { height: 252px; }
+  .rank-panel--leader .rank-heading { margin-left: -5px; }
+  .rank-panel--risk .rank-heading h2 { font-size: 15px; }
+  .rank-row { grid-template-columns: minmax(0, 1fr) auto; column-gap: 6px; }
+  .rank-row-icon { display: none; }
+  .rank-row-label strong { grid-area: 1 / 1; }
+  .rank-row-label small { grid-area: 2 / 1 / 3 / 3; }
+  .rank-value { grid-area: 1 / 2; font-size: 15px; }
+}
+
+/* Копия сцены фиксированной ширины за пределами экрана: из неё собирается картинка. */
+.export-frame {
+  position: fixed;
+  top: 0;
+  left: -20000px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.export-frame *, .export-frame *::before, .export-frame *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
+  .stage-atmosphere i, .stage-atmosphere i::before, .stage-atmosphere i::after, .stage-atmosphere i > svg { animation: none !important; }
+}
+
+/* Наполнение сцены (окно «Стили» → «Наполнение»). Размер (--size), прозрачность (--alpha) и темп
+   движения (--duration, --delay) приходят из Filling.tsx; цвет — из выбранного стиля (--paper).
+
+   Летящие наполнения (.fill--drift): элемент — невидимая колонка во всю высоту сцены, а сама фигура
+   нарисована у её верхнего края. Колонка сдвигается по высоте в процентах — то есть в долях высоты
+   сцены, — поэтому полёт не нагружает раскладку страницы. Когда движение выключено (экспорт картинки,
+   отключённая в системе анимация), фигура стоит на своей отметке --y. */
+.fill--drift > i {
+  top: 0;
+  height: 100%;
+  transform: translateY(var(--y));
+  animation: fill-fall var(--duration, 16s) linear var(--delay, 0s) infinite;
+}
+.fill--drift > i::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  content: "";
+}
+
+/* 1. Конфетти: бумажки падают и переворачиваются, мелкие искры кружатся. */
+.fill--confetti > i::before {
+  height: calc(var(--size) * .42);
+  background: linear-gradient(115deg, color-mix(in srgb, var(--paper), white 22%), var(--paper) 53%, color-mix(in srgb, var(--paper), #13072e 40%));
+  border-radius: 1px 1px 1px 35%;
+  transform: rotate(var(--angle)) skew(-18deg, 4deg);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--paper), transparent 64%));
+  opacity: calc(var(--alpha, 1) * .9);
+  animation: confetti-tumble calc(var(--duration, 14s) / 5) ease-in-out var(--delay, 0s) infinite alternate;
+}
+.fill--confetti > i.is-spark::before {
+  height: var(--size);
+  background: var(--paper);
+  border-radius: 0;
+  clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
+  transform: rotate(var(--angle));
+  filter: none;
+  opacity: calc(var(--alpha, 1) * .7);
+  animation-name: spark-tumble;
+}
+
+/* 2. Звёзды: стоят на месте и мерцают, каждая в своём такте. */
+.fill--stars > i {
+  height: var(--size);
+  background: var(--paper);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  rotate: var(--angle);
+  opacity: calc(var(--alpha, 1) * .85);
+  animation: star-twinkle var(--duration, 4s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+/* 3. Снег: мягкие хлопья падают и покачиваются. */
+.fill--snow > i::before {
+  height: var(--size);
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, color-mix(in srgb, var(--paper), white 45%) 0 40%, color-mix(in srgb, var(--paper) 55%, transparent) 70%, transparent 100%);
+  opacity: calc(var(--alpha, 1) * .9);
+  animation: fill-sway calc(var(--duration, 20s) / 4) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+/* 4. Пузыри: всплывают снизу вверх и слегка колышутся. */
+.fill--bubbles > i { animation-name: fill-rise; }
+.fill--bubbles > i::before {
+  height: var(--size);
+  border: max(1.2px, calc(var(--size) * .035)) solid var(--paper);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgb(255 255 255 / .4), transparent 34%),
+    radial-gradient(circle closest-side, transparent 62%, color-mix(in srgb, var(--paper) 24%, transparent));
+  opacity: calc(var(--alpha, 1) * .75);
+  animation: bubble-wobble calc(var(--duration, 20s) / 5) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+/* 5. Снежинки: белые шестилучевые кристаллы трёх рисунков, падают и кружатся. */
+.fill--snowflakes > i > svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  fill: none;
+  stroke: #fff;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: calc(var(--alpha, 1) * .95);
+  transform: rotate(var(--angle));
+  animation: flake-drift calc(var(--duration, 24s) / 3) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+/* 6. Падающие листья. */
+.fill--leaves > i::before {
+  height: calc(var(--size) * .62);
+  border-radius: 0 85% 0 85%;
+  background:
+    linear-gradient(32deg, transparent 47%, color-mix(in srgb, var(--paper) 45%, #13072e) 48% 52%, transparent 53%),
+    linear-gradient(148deg, color-mix(in srgb, var(--paper), white 25%), var(--paper) 52%, color-mix(in srgb, var(--paper), #13072e 35%));
+  opacity: calc(var(--alpha, 1) * .85);
+  transform: rotate(var(--angle));
+  animation: leaf-sway calc(var(--duration, 16s) / 4) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+/* 7. Фейерверки: вспышки раскрываются и гаснут по очереди. */
+.fill--fireworks > i {
+  height: var(--size);
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, color-mix(in srgb, var(--paper), white 45%) 0 7%, color-mix(in srgb, var(--paper) 45%, transparent) 14%, transparent 30%);
+  opacity: var(--alpha, 1);
+  animation: firework-burst var(--duration, 3.4s) cubic-bezier(.12, .7, .3, 1) var(--delay, 0s) infinite;
+}
+.fill--fireworks > i::before, .fill--fireworks > i::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  border-radius: 50%;
+}
+.fill--fireworks > i::before {
+  background: repeating-conic-gradient(var(--paper) 0 2.6deg, transparent 2.6deg 22.5deg);
+  mask-image: radial-gradient(circle closest-side, transparent 0 18%, #000 30% 66%, transparent 78%);
+}
+.fill--fireworks > i::after {
+  background: repeating-conic-gradient(from 11.25deg, color-mix(in srgb, var(--paper), white 35%) 0 3.4deg, transparent 3.4deg 22.5deg);
+  mask-image: radial-gradient(circle closest-side, transparent 0 82%, #000 85% 93%, transparent 96%);
+}
+
+/* 8. Дождь: колонка наклонена, поэтому капля летит ровно вдоль своего наклона.
+   Колонки расставлены чуть шире сцены, чтобы наклон не оставлял пустых углов. */
+.fill--rain > i {
+  left: calc(var(--x) * 1.14 - 7%);
+  rotate: 9deg;
+}
+.fill--rain > i::before {
+  width: max(1px, calc(var(--size) * .09));
+  height: calc(var(--size) * 3.2);
+  border-radius: 1px;
+  background: linear-gradient(to bottom, transparent, var(--paper));
+  opacity: calc(var(--alpha, 1) * .7);
+}
+
+@keyframes fill-fall {
+  from { transform: translateY(-12%); }
+  to { transform: translateY(104%); }
+}
+@keyframes fill-rise {
+  from { transform: translateY(104%); }
+  to { transform: translateY(-12%); }
+}
+@keyframes fill-sway {
+  from { transform: translateX(calc(-6px - var(--size) * .7)); }
+  to { transform: translateX(calc(6px + var(--size) * .7)); }
+}
+@keyframes confetti-tumble {
+  from { transform: translateX(calc(var(--size) * -1.1)) rotate(calc(var(--angle) - 60deg)) rotateX(-52deg) skew(-18deg, 4deg); }
+  to { transform: translateX(calc(var(--size) * 1.1)) rotate(calc(var(--angle) + 60deg)) rotateX(52deg) skew(-18deg, 4deg); }
+}
+@keyframes spark-tumble {
+  from { transform: translateX(-8px) rotate(var(--angle)) scale(.7); }
+  to { transform: translateX(8px) rotate(calc(var(--angle) + 180deg)) scale(1.15); }
+}
+@keyframes star-twinkle {
+  from { opacity: calc(var(--alpha, 1) * .15); transform: scale(.55); }
+  to { opacity: var(--alpha, 1); transform: scale(1.1); }
+}
+@keyframes bubble-wobble {
+  from { transform: translateX(calc(var(--size) * -.45)) scale(.95, 1.04); }
+  to { transform: translateX(calc(var(--size) * .45)) scale(1.05, .96); }
+}
+@keyframes flake-drift {
+  from { transform: translateX(calc(var(--size) * -.8)) rotate(calc(var(--angle) - 80deg)); }
+  to { transform: translateX(calc(var(--size) * .8)) rotate(calc(var(--angle) + 80deg)); }
+}
+@keyframes leaf-sway {
+  from { transform: translateX(calc(var(--size) * -.9)) rotate(calc(var(--angle) - 28deg)); }
+  to { transform: translateX(calc(var(--size) * .9)) rotate(calc(var(--angle) + 28deg)); }
+}
+@keyframes firework-burst {
+  0% { transform: scale(.12); opacity: 0; }
+  12% { opacity: 1; }
+  62% { transform: scale(1); opacity: .9; }
+  100% { transform: scale(1.12); opacity: 0; }
+}
+
+/* Настройки неона (окно «Стили» → «Неон»). Яркость и толщина линий графика,
+   яркость и толщина рамок панелей — значения приходят переменными со сцены. */
+.series-before { filter: brightness(var(--neon-line-before-b, 100%)); }
+.series-before > path { stroke-width: var(--neon-line-before-w, 2px); }
+.after-glow-wrap, .after-dots-wrap, .after-line { filter: brightness(var(--neon-line-after-b, 100%)); }
+.after-line { stroke-width: var(--neon-line-after-w, 2.6px); }
+.after-glow { stroke-width: calc(var(--neon-line-after-w, 2.6px) * 2.5); }
+.rank-frame {
+  border-width: var(--neon-frame-leader-w, 2px);
+  filter: brightness(var(--neon-frame-leader-b, 100%));
+}
+.rank-panel--risk .rank-frame {
+  border-width: var(--neon-frame-risk-w, 2px);
+  filter: brightness(var(--neon-frame-risk-b, 100%));
+}

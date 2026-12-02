@@ -1,0 +1,635 @@
+body:has(.report-dialog[open]) { overflow: hidden; }
+
+.report-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(700px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #436b8e;
+  border-radius: 18px;
+  color: #eef6ff;
+  background: linear-gradient(145deg, #152640, #0d172a 68%);
+  box-shadow: 0 20px 100px #02040dc9, 0 0 32px #52bdff2b;
+  scrollbar-width: thin;
+  scrollbar-color: #4d7294 #131f34;
+}
+
+.report-dialog[open] { animation: dialog-in .22s ease-out both; }
+.report-dialog--compact { width: min(440px, calc(100% - 32px)); }
+.report-dialog--settings { width: min(980px, calc(100% - 24px)); }
+.report-dialog::backdrop { background: #040818c4; backdrop-filter: blur(6px); }
+.dialog-inner { position: relative; padding: 27px; }
+
+.dialog-kicker {
+  margin-bottom: 7px;
+  color: #88e1fb;
+  font-size: 10px;
+  font-weight: 680;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.dialog-inner h2 {
+  max-width: calc(100% - 39px);
+  font-family: var(--display);
+  font-size: clamp(21px, 3vw, 30px);
+  line-height: 1.15;
+  font-weight: 690;
+  letter-spacing: -.049em;
+}
+
+.dialog-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  color: #b9cee3;
+  background: #192b45;
+  border: 1px solid #395372;
+  border-radius: 8px;
+}
+
+.dialog-close:hover { color: white; background: #243f60; }
+.dialog-description { margin-block: 12px 17px; color: #afc3db; font-size: 14px; line-height: 1.55; }
+.dialog-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 15px; }
+.dialog-actions--split {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.dialog-primary, .dialog-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 39px;
+  padding: 7px 12px;
+  border: 1px solid #FFCB05;
+  border-radius: 8px;
+  color: #20282B;
+  background: #FFCB05;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background-color .15s, border-color .15s;
+}
+
+.dialog-primary:hover { background-color: #FFD84A; border-color: #FFD84A; }
+.dialog-secondary { background: #FFFFFF; border-color: #FFFFFF; }
+.dialog-secondary:hover { background-color: #FFCB05; border-color: #FFCB05; }
+
+.department-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.department-metrics > div {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 3px;
+  padding: 13px;
+  color: #84ddff;
+  background: #102036;
+  border: 1px solid #2f4c68;
+  border-radius: 8px;
+  font-size: clamp(23px, 5vw, 30px);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.department-metrics > div:last-child { color: #a3fbb4; }
+.department-metrics span { color: #aec3d9; font-size: 12px; }
+.department-metrics i { position: absolute; bottom: 0; left: 0; height: 2px; background: currentColor; box-shadow: 0 0 8px currentColor; }
+.department-delta { display: flex; justify-content: space-between; gap: 4px; align-items: center; margin-block: 16px; color: #b8c9df; font-size: 14px; }
+.department-delta strong { display: flex; align-items: center; gap: 4px; }
+
+/* ── Фирменные окна: «Настройки», «Стили» и «Скачать» ──────────────────
+   Палитра та же, что у шапки сайта, и других цветов в окнах нет:
+   · панель            #20282B
+   · приподнятые блоки #2E383B
+   · текст             белый (приглушённый — тот же белый с прозрачностью)
+   · акцент            жёлтый #FFCB05, под курсором #FFD84A
+   Рост и падение показаны общими цветами сайта — var(--up) и var(--down).
+   Кнопки «Сохранить» и «Сбросить» берут базовые правила выше: они уже в этой палитре. */
+
+.report-dialog--brand {
+  --ui-bg: #20282B;
+  --ui-surface: #2E383B;
+  --ui-accent: #FFCB05;
+  --ui-accent-hover: #FFD84A;
+  --ui-text: #FFFFFF;
+  --ui-muted: rgb(255 255 255 / .72);
+  --ui-ring: rgb(255 203 5 / .55);
+  color: var(--ui-text);
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-accent);
+  box-shadow: 0 20px 100px rgb(0 0 0 / .6), 0 0 34px rgb(255 203 5 / .14);
+  scrollbar-color: var(--ui-accent) var(--ui-surface);
+}
+
+.report-dialog--brand::backdrop { background: rgb(32 40 43 / .9); backdrop-filter: blur(6px); }
+
+.report-dialog--brand .dialog-kicker { color: var(--ui-accent); }
+.report-dialog--brand .dialog-inner h2 { margin-bottom: 12px; color: var(--ui-text); }
+.report-dialog--brand .dialog-description { color: var(--ui-muted); }
+
+/* Кнопка закрытия — как кнопки шапки: белая, под курсором жёлтая. */
+.report-dialog--brand .dialog-close {
+  color: var(--ui-bg);
+  background: var(--ui-text);
+  border-color: var(--ui-text);
+  transition: background-color .15s, border-color .15s;
+}
+
+.report-dialog--brand .dialog-close:hover {
+  color: var(--ui-bg);
+  background: var(--ui-accent);
+  border-color: var(--ui-accent);
+}
+
+.report-dialog--brand input { color-scheme: light; }
+
+.report-dialog--brand .field > span {
+  color: var(--ui-muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.report-dialog--brand .field input {
+  height: 38px;
+  color: var(--ui-bg);
+  background: var(--ui-text);
+  border: 1px solid var(--ui-text);
+  border-radius: 8px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-dialog--brand .field input:focus {
+  border-color: var(--ui-accent);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ui-ring);
+}
+
+/* ── Настройки ─────────────────────────────── */
+
+/* Блок «Название»: две строки над таблицей */
+.settings-title-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.settings-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 13px; }
+.field { display: grid; gap: 6px; }
+
+.settings-table { border: 1px solid var(--ui-surface); border-radius: 10px; overflow: hidden; background: var(--ui-bg); }
+.settings-scroll { max-height: min(30dvh, 280px); overflow: auto; scrollbar-width: thin; scrollbar-color: var(--ui-accent) var(--ui-surface); }
+
+.settings-head, .settings-row {
+  display: grid;
+  grid-template-columns: 72px minmax(88px, 1fr) minmax(88px, 1fr) 108px 112px minmax(190px, 1.35fr);
+  gap: 8px;
+  align-items: center;
+  min-width: 860px;
+  padding: 7px 10px;
+}
+
+.settings-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  color: var(--ui-bg);
+  background: var(--ui-accent);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+.settings-head .settings-delta-head { text-align: right; }
+.settings-row { border-top: 1px solid var(--ui-surface); background: var(--ui-bg); }
+.settings-row:nth-child(odd) { background: var(--ui-surface); }
+.settings-row-name { color: var(--ui-text); font-size: 13px; font-weight: 640; white-space: nowrap; }
+
+.report-dialog--brand .settings-row input {
+  height: 34px;
+  width: 100%;
+  padding: 0 10px;
+  color: var(--ui-bg);
+  background: var(--ui-text);
+  border: 1px solid var(--ui-text);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-dialog--brand .settings-row input:focus {
+  border-color: var(--ui-accent);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ui-ring);
+}
+
+.settings-delta { text-align: right; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ui-text); }
+.settings-delta.is-up { color: var(--up); }
+.settings-delta.is-down { color: var(--down); }
+
+.settings-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 11px 13px;
+  border: 1px solid var(--ui-surface);
+  border-radius: 9px;
+  color: var(--ui-text);
+  background: var(--ui-surface);
+  font-size: 13px;
+}
+
+.settings-total > span:first-child { color: var(--ui-muted); }
+.settings-total strong { color: var(--ui-text); font-size: 15px; font-variant-numeric: tabular-nums; }
+
+.settings-critical {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  margin-top: 10px;
+  padding: 11px 13px;
+  border: 1px solid var(--ui-surface);
+  border-radius: 9px;
+  background: var(--ui-bg);
+}
+
+.settings-critical > div:first-child { display: grid; gap: 3px; min-width: 0; }
+.settings-critical label { color: var(--ui-text); font-size: 13px; font-weight: 700; }
+.settings-critical p { color: var(--ui-muted); font-size: 11px; line-height: 1.3; }
+.settings-critical-value { display: flex; flex-shrink: 0; align-items: center; gap: 7px; margin-left: auto; }
+.settings-critical-value span { color: var(--ui-muted); font-size: 12px; font-weight: 700; }
+
+/* Блок переключения единиц «Отображение % или шт.» */
+.settings-unit-mode {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 11px 13px;
+  border: 1px solid var(--ui-surface);
+  border-radius: 9px;
+  background: var(--ui-bg);
+}
+
+.settings-unit-mode > div:first-child { display: grid; gap: 3px; min-width: 0; flex: 1 1 280px; }
+.settings-unit-title { color: var(--ui-text); font-size: 13px; font-weight: 700; }
+.settings-unit-help { color: var(--ui-muted); font-size: 11px; line-height: 1.3; margin: 0; }
+
+.settings-unit-buttons {
+  display: inline-flex;
+  gap: 6px;
+  padding: 3px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-surface);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.settings-unit-btn {
+  min-height: 32px;
+  padding: 5px 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ui-muted);
+  font-size: 12px;
+  font-weight: 700;
+  transition: background-color .15s, color .15s, border-color .15s, box-shadow .15s;
+  cursor: pointer;
+}
+
+.settings-unit-btn:hover {
+  color: var(--ui-text);
+}
+
+.settings-unit-btn.is-active {
+  color: var(--ui-bg);
+  background: var(--ui-accent);
+  border-color: var(--ui-accent);
+  box-shadow: 0 1px 4px rgb(0 0 0 / .35);
+}
+
+.report-dialog--brand .settings-critical input {
+  width: 82px;
+  height: 36px;
+  padding: 0 8px;
+  color: var(--ui-bg);
+  background: var(--ui-text);
+  border: 1px solid var(--ui-text);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-dialog--brand .settings-critical input:focus {
+  border-color: var(--ui-accent);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ui-ring);
+}
+
+.settings-error { margin-top: 10px; color: var(--down); font-size: 12px; }
+.rank-place { color: rgb(255 255 255 / .5); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.rank-place--leader { color: var(--up); }
+.rank-place--laggard { color: var(--down); }
+.signature-empty { color: rgb(255 255 255 / .35); }
+
+.signature-field { display: flex; min-width: 0; }
+.signature-field > button {
+  display: grid;
+  flex: 0 0 32px;
+  place-items: center;
+  color: var(--ui-bg);
+  background: var(--ui-accent);
+  border: 1px solid var(--ui-accent);
+  border-left: 0;
+  border-radius: 0 8px 8px 0;
+  transition: background-color .15s, border-color .15s;
+}
+.signature-field > button:hover, .signature-field > button[aria-expanded="true"] {
+  background: var(--ui-accent-hover);
+  border-color: var(--ui-accent-hover);
+}
+.report-dialog--brand .signature-field input { width: auto; flex: 1; min-width: 0; border-radius: 8px 0 0 8px; }
+
+/* Список подписей — такая же панель, как само окно: тёмная с жёлтой кромкой. */
+.signature-menu {
+  z-index: 150;
+  overflow-y: auto;
+  padding: 6px;
+  color: var(--ui-text);
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-accent);
+  border-radius: 10px;
+  box-shadow: 0 16px 48px rgb(0 0 0 / .9);
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-accent) var(--ui-surface);
+}
+.signature-menu p {
+  padding: 7px 8px 3px;
+  color: var(--ui-accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.signature-menu button {
+  display: block;
+  width: 100%;
+  padding: 7px 8px;
+  color: var(--ui-text);
+  border-radius: 6px;
+  font-size: 12.5px;
+  text-align: left;
+}
+.signature-menu button:hover { background: var(--ui-surface); }
+.signature-menu button[aria-selected="true"] { color: var(--ui-bg); background: var(--ui-accent); }
+
+/* ── Стили оформления ──────────────────────── */
+
+.report-dialog--styles {
+  width: min(700px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.style-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.style-card {
+  display: grid;
+  padding: 7px;
+  color: var(--ui-text);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-surface);
+  border-radius: 11px;
+  text-align: left;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.style-card:hover { border-color: var(--ui-accent); }
+.style-card[aria-pressed="true"] {
+  border-color: var(--ui-accent);
+  box-shadow: 0 0 0 2px var(--ui-ring);
+}
+
+.style-swatch {
+  display: grid;
+  place-items: center;
+  height: 58px;
+  border: 1px solid rgb(255 255 255 / .15);
+  border-radius: 7px;
+}
+
+/* Отметка выбранного варианта: тёмная на светлых образцах цвета, светлая на тёмных образцах. */
+.style-swatch > svg { position: relative; z-index: 1; color: #20282B; filter: drop-shadow(0 1px 2px rgb(255 255 255 / .55)); }
+.style-card--backdrop .style-swatch > svg { color: #FFFFFF; filter: drop-shadow(0 1px 3px rgb(0 0 0 / .85)); }
+
+/* Подзаголовки «Фон», «Наполнение» и «Неон»: шрифт, размер и цвет наследуются у общего правила .dialog-inner h2. */
+.styles-heading { margin: 24px 0 12px; }
+
+/* Образцы наполнения: сцена уменьшается до размера карточки и обрезается по её границам. */
+.filling-sample {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-deep, #070B19);
+  --spark-a: var(--accent-2, #C7EEFF);
+  --spark-b: var(--accent, #72DBFF);
+  --spark-c: rgb(var(--leader, 91 246 163));
+  --spark-d: rgb(var(--risk, 255 106 92));
+}
+
+.fill-sample-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 842px;
+  transform-origin: 0 0;
+  transform: scale(.18);
+  pointer-events: none;
+}
+
+/* Образец оживает у выбранного наполнения и под курсором. Остальные стоят на месте:
+   видны все элементы сразу, и окно не нагружает браузер. */
+.style-card:not(:hover, :focus-visible, [aria-pressed="true"]) .fill-sample-stage *,
+.style-card:not(:hover, :focus-visible, [aria-pressed="true"]) .fill-sample-stage *::before,
+.style-card:not(:hover, :focus-visible, [aria-pressed="true"]) .fill-sample-stage *::after { animation: none !important; }
+
+/* Тонкие капли дождя в уменьшенном образце утолщаются, иначе их не видно. */
+.fill-sample-stage .fill--rain > i::before { width: calc(var(--size) * .3); }
+
+/* Персонажи: кнопки с превью лидера, для остальных файлов действует то же правило. */
+.character-swatch {
+  position: relative;
+  display: block;
+  height: 74px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / .15);
+  border-radius: 7px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent, #72DBFF) 10%, var(--ui-bg)), var(--ui-bg));
+}
+
+.character-swatch img {
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  height: 106px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  transform: translateX(-50%);
+}
+
+.character-name {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding-top: 7px;
+  color: var(--ui-text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.character-name svg { flex-shrink: 0; color: var(--ui-accent); }
+
+/* Ползунки «Неона»: по одному блоку на элемент (про 2 настройки). */
+.neon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.neon-group {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-surface);
+  border-radius: 10px;
+}
+
+.neon-group-title {
+  color: var(--ui-accent);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.neon-field {
+  display: grid;
+  gap: 4px;
+}
+
+.neon-field > span:first-child {
+  color: var(--ui-muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.neon-field-row { display: flex; align-items: center; gap: 9px; }
+.neon-field input[type="range"] { flex: 1; min-width: 0; height: 20px; accent-color: var(--ui-accent); }
+.neon-field output {
+  min-width: 52px;
+  color: var(--ui-text);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* ── Скачать ───────────────────────────────── */
+
+.report-dialog--download { width: min(650px, calc(100% - 32px)); }
+.format-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+
+.format-tile {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 17px 8px 14px;
+  color: var(--ui-bg);
+  background-color: var(--ui-accent);
+  border: 1px solid var(--ui-accent);
+  border-radius: 12px;
+  transition: background-color .15s, border-color .15s, opacity .15s;
+}
+
+.format-tile:not([aria-disabled="true"]):hover {
+  background-color: var(--ui-accent-hover);
+  border-color: var(--ui-accent-hover);
+}
+
+.format-tile svg { margin-bottom: 3px; color: var(--ui-bg); }
+.format-tile strong { font-family: var(--display); font-size: 15px; font-weight: 720; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
+.format-tile small { color: var(--ui-bg); opacity: .72; font-size: 11px; line-height: 1.2; }
+.format-tile[aria-disabled="true"] { opacity: .5; }
+.format-tile[aria-busy="true"] { opacity: 1; border-color: var(--ui-text); cursor: progress; }
+
+.download-status {
+  min-height: 19px;
+  margin-top: 13px;
+  color: var(--ui-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.download-status--done { color: var(--up); }
+.download-status--error { color: var(--down); }
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(7px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 560px) {
+  .neon-grid { grid-template-columns: 1fr; }
+  .format-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .dialog-inner { padding: 19px; }
+  .dialog-close { top: 11px; right: 11px; width: 32px; height: 32px; }
+  .dialog-description { font-size: 13px; }
+  .settings-title-block { grid-template-columns: 1fr; }
+  .settings-dates { grid-template-columns: 1fr; }
+  .settings-head, .settings-row { min-width: 760px; padding: 6px; gap: 5px; }
+  .settings-row-name { font-size: 11px; }
+  .settings-delta { font-size: 10.5px; }
+  .report-dialog--brand .settings-row input { padding-inline: 6px; font-size: 12px; }
+  .format-grid { gap: 8px; }
+  .format-tile { padding: 14px 4px 12px; }
+  .format-tile strong { font-size: 15px; }
+  .format-tile small { font-size: 10px; }
+}
